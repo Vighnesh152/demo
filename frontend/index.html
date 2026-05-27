@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FetalAI - Advanced Fetal Health Predictor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">FetalAI</div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">🏠 Home</a></li>
+                        <li><a href="#predictor">🔬 Predictor</a></li>
+                        <li><a href="#about">ℹ️ About</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Fetal Health Predictor</h1>
+            <p>🏥 Advanced machine learning technology for monitoring fetal health using CTG data</p>
+            <p style="font-size: 0.9em; opacity: 0.9;">Helping doctors detect risks early with AI-powered predictions</p>
+            
+            <div style="margin-top: 50px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; max-width: 900px; margin-left: auto; margin-right: auto;">
+                <div style="background: rgba(255,255,255,0.15); padding: 20px; border-radius: 10px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); position: relative; z-index: 2;">
+                    <div style="font-size: 2.5em; margin-bottom: 10px;">🤖</div>
+                    <h3 style="font-size: 1.1em; margin: 10px 0;">AI-Powered</h3>
+                    <p style="font-size: 0.9em; opacity: 0.95;">Expert machine learning models trained on thousands of CTG records</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.15); padding: 20px; border-radius: 10px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); position: relative; z-index: 2;">
+                    <div style="font-size: 2.5em; margin-bottom: 10px;">⚡</div>
+                    <h3 style="font-size: 1.1em; margin: 10px 0;">Instant Results</h3>
+                    <p style="font-size: 0.9em; opacity: 0.95;">Get predictions in seconds to support clinical decision making</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.15); padding: 20px; border-radius: 10px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); position: relative; z-index: 2;">
+                    <div style="font-size: 2.5em; margin-bottom: 10px;">🎯</div>
+                    <h3 style="font-size: 1.1em; margin: 10px 0;">Accurate</h3>
+                    <p style="font-size: 0.9em; opacity: 0.95;">94% accuracy in detecting fetal health conditions</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 50px; background: rgba(255,255,255,0.15); padding: 25px; border-radius: 10px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); max-width: 700px; margin-left: auto; margin-right: auto; position: relative; z-index: 2;">
+                <h3 style="font-size: 1.3em; margin-bottom: 15px;">What is CTG?</h3>
+                <p style="font-size: 0.95em; line-height: 1.6; opacity: 0.95;">
+                    Cardiotocography (CTG) is a safe, non-invasive monitoring method that records fetal heart rate patterns and uterine contractions during pregnancy. FetalAI analyzes these vital signals to assess fetal well-being and identify potential complications early.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="predictor" class="predictor-section">
+        <div class="container">
+            <h2>Fetal Health Prediction</h2>
+            
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h3 style="color: #555; margin-bottom: 20px;">Try Sample Cases</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; max-width: 600px; margin: 0 auto;">
+                    <button type="button" onclick="loadSampleData('normal')" style="background: #4CAF50; padding: 12px; border-radius: 8px; color: white; border: none; cursor: pointer; font-weight: bold; transition: all 0.3s;">✅ Normal Case</button>
+                    <button type="button" onclick="loadSampleData('suspect')" style="background: #ff9800; padding: 12px; border-radius: 8px; color: white; border: none; cursor: pointer; font-weight: bold; transition: all 0.3s;">⚠️ Suspect Case</button>
+                    <button type="button" onclick="loadSampleData('pathological')" style="background: #f44336; padding: 12px; border-radius: 8px; color: white; border: none; cursor: pointer; font-weight: bold; transition: all 0.3s;">🚨 Pathological Case</button>
+                </div>
+                <p style="font-size: 0.9em; color: #666; margin-top: 15px;">Click a button to load example CTG data</p>
+            </div>
+
+            <div class="form-container">
+                <form id="form">
+                    <div style="margin-bottom: 20px; padding: 15px; background: #e3f2fd; border-radius: 8px; font-size: 0.9em; color: #1976d2; border-left: 4px solid #1976d2;">
+                        <strong>ℹ️ Info:</strong> Model uses 21 CTG features. Sample data is pre-filled with realistic values.
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                        <div>
+                            <div class="form-group">
+                                <label for="f1">📊 Baseline Value</label>
+                                <input type="number" id="f1" step="0.001" placeholder="120.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="f2">⚡ Accelerations</label>
+                                <input type="number" id="f2" step="0.001" placeholder="0.006">
+                            </div>
+                            <div class="form-group">
+                                <label for="f3">🤰 Fetal Movement</label>
+                                <input type="number" id="f3" step="0.001" placeholder="0.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="f4">🫀 Uterine Contractions</label>
+                                <input type="number" id="f4" step="0.001" placeholder="0.006">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="form-group">
+                                <label for="f5">Light Decelerations</label>
+                                <input type="number" id="f5" step="0.001" placeholder="0.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="f6">Severe Decelerations</label>
+                                <input type="number" id="f6" step="0.001" placeholder="0.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="f7">Prolonged Decelerations</label>
+                                <input type="number" id="f7" step="0.001" placeholder="0.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="f8">Abnormal STVar</label>
+                                <input type="number" id="f8" step="0.001" placeholder="73.0">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="form-group">
+                                <label for="f9">Mean STVar</label>
+                                <input type="number" id="f9" step="0.001" placeholder="0.5">
+                            </div>
+                            <div class="form-group">
+                                <label for="f10">Abnormal LTVar %</label>
+                                <input type="number" id="f10" step="0.001" placeholder="43.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="f11">Mean LTVar</label>
+                                <input type="number" id="f11" step="0.001" placeholder="2.4">
+                            </div>
+                            <div class="form-group">
+                                <label for="f12">Histogram Width</label>
+                                <input type="number" id="f12" step="0.001" placeholder="64.0">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="form-group">
+                                <label for="f13">Histogram Min</label>
+                                <input type="number" id="f13" step="0.001" placeholder="62.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="f14">Histogram Max</label>
+                                <input type="number" id="f14" step="0.001" placeholder="126.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="f15">Histogram Peaks</label>
+                                <input type="number" id="f15" step="0.001" placeholder="2.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="f16">Histogram Zeroes</label>
+                                <input type="number" id="f16" step="0.001" placeholder="0.0">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="form-group">
+                                <label for="f17">Histogram Mode</label>
+                                <input type="number" id="f17" step="0.001" placeholder="120.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="f18">Histogram Mean</label>
+                                <input type="number" id="f18" step="0.001" placeholder="137.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="f19">Histogram Median</label>
+                                <input type="number" id="f19" step="0.001" placeholder="121.0">
+                            </div>
+                            <div class="form-group">
+                                <label for="f20">Histogram Variance</label>
+                                <input type="number" id="f20" step="0.001" placeholder="73.0">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="form-group">
+                                <label for="f21">Histogram Tendency</label>
+                                <input type="number" id="f21" step="0.001" placeholder="1.0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" style="margin-top: 20px;">Predict Fetal Health</button>
+                </form>
+                <div id="result" class="result" style="display: none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" style="padding: 100px 0; background: #f9f9f9;">
+        <div class="container">
+            <h2 style="text-align: center; color: #4CAF50; font-size: 2.5em; margin-bottom: 60px;">
+                📋 About FetalAI
+            </h2>
+            
+            <div style="background: white; padding: 40px; border-radius: 15px; margin-bottom: 40px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+                <h3 style="color: #4CAF50; font-size: 1.8em; margin-bottom: 20px;">🎯 Our Mission</h3>
+                <p style="font-size: 1.05em; line-height: 1.8; color: #555;">
+                    At FetalAI, we're committed to revolutionizing prenatal care by leveraging cutting-edge artificial intelligence to improve fetal health monitoring. Our mission is to provide healthcare professionals with accurate, real-time diagnostic support that enables early detection of fetal distress and complications, ultimately saving lives and improving maternal and fetal outcomes.
+                </p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 40px;">
+                <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);" class="info-card">
+                    <h3 style="color: #4CAF50; font-size: 1.5em;">🫀 Technology</h3>
+                    <p style="font-size: 1.05em; line-height: 1.8; color: #666;">We use RandomForest and advanced machine learning algorithms trained on extensive CTG datasets. Our model analyzes 21 key parameters to provide highly accurate classifications of fetal health status.</p>
+                </div>
+                <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);" class="info-card">
+                    <h3 style="color: #4CAF50; font-size: 1.5em;">📊 How it Works</h3>
+                    <p style="font-size: 1.05em; line-height: 1.8; color: #666;">Our system analyzes fundamental CTG parameters including baseline heart rate, accelerations, fetal movement, uterine contractions, and variability patterns. Results are delivered in seconds with confidence scores.</p>
+                </div>
+                <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);" class="info-card">
+                    <h3 style="color: #4CAF50; font-size: 1.5em;">✨ Benefits</h3>
+                    <p style="font-size: 1.05em; line-height: 1.8; color: #666;">Early risk detection, objective analysis, reduced false alarms, faster decision-making, and improved clinical outcomes. FetalAI complements expert medical judgment in prenatal care.</p>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); padding: 40px; border-radius: 15px; margin-bottom: 40px; border-left: 5px solid #4CAF50;">
+                <h3 style="color: #2e7d32; font-size: 1.6em; margin-bottom: 20px;">⚕️ Clinical Guidelines</h3>
+                <div style="columns: 2; gap: 30px;">
+                    <p style="font-size: 1.05em; line-height: 1.8; color: #333; margin: 0 0 15px 0;">
+                        <strong>Normal (Category 1):</strong> Normal fetal condition indicates reassuring CTG findings with normal baseline, variability, and accelerations. These cases typically have excellent prognosis with low risk of adverse outcomes.
+                    </p>
+                    <p style="font-size: 1.05em; line-height: 1.8; color: #333; margin: 0 0 15px 0;">
+                        <strong>Suspect (Category 2):</strong> Suspicious findings suggest potential fetal stress or hypoxia. Cases may show abnormal variability, presence of decelerations, or concerning heart rate patterns requiring closer monitoring and possible intervention.
+                    </p>
+                    <p style="font-size: 1.05em; line-height: 1.8; color: #333; margin: 0;">
+                        <strong>Pathological (Category 3):</strong> Pathological conditions indicate strong evidence of fetal hypoxia or distress. These may require urgent intervention, including delivery or intensive fetal monitoring to prevent serious complications.
+                    </p>
+                </div>
+            </div>
+
+            <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+                <h3 style="color: #4CAF50; font-size: 1.8em; margin-bottom: 25px;">🔬 Key CTG Parameters</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                    <div style="padding: 20px; background: #f5f5f5; border-radius: 10px;">
+                        <h4 style="color: #4CAF50; margin: 0 0 10px 0;">📈 Baseline Heart Rate</h4>
+                        <p style="font-size: 0.95em; color: #666; margin: 0;">The average fetal heart rate over time, typically 110-160 bpm. Abnormal baselines may indicate fetal distress.</p>
+                    </div>
+                    <div style="padding: 20px; background: #f5f5f5; border-radius: 10px;">
+                        <h4 style="color: #4CAF50; margin: 0 0 10px 0;">⚡ Accelerations</h4>
+                        <p style="font-size: 0.95em; color: #666; margin: 0;">Temporary increases in heart rate, typically above baseline. Present accelerations are reassuring signs of fetal well-being.</p>
+                    </div>
+                    <div style="padding: 20px; background: #f5f5f5; border-radius: 10px;">
+                        <h4 style="color: #4CAF50; margin: 0 0 10px 0;">🤰 Fetal Movement</h4>
+                        <p style="font-size: 0.95em; color: #666; margin: 0;">Observable movements during monitoring. Regular movements correlate with normal fetal neurological function.</p>
+                    </div>
+                    <div style="padding: 20px; background: #f5f5f5; border-radius: 10px;">
+                        <h4 style="color: #4CAF50; margin: 0 0 10px 0;">🫀 Uterine Contractions</h4>
+                        <p style="font-size: 0.95em; color: #666; margin: 0;">Rhythmic uterine muscle contractions. Their frequency and intensity help assess labor progression and fetal response.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 60px 0; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.3em; margin-bottom: 40px;">📊 Classification System</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto;">
+                <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 10px; text-align: center; backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.2);">
+                    <div style="font-size: 2.5em; margin-bottom: 10px;">✅</div>
+                    <h4 style="font-size: 1.3em; margin: 10px 0;">Normal</h4>
+                    <p>Healthy fetal condition with normal parameters</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 10px; text-align: center; backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.2);">
+                    <div style="font-size: 2.5em; margin-bottom: 10px;">⚠️</div>
+                    <h4 style="font-size: 1.3em; margin: 10px 0;">Suspect</h4>
+                    <p>Some abnormal indicators requiring monitoring</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 10px; text-align: center; backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.2);">
+                    <div style="font-size: 2.5em; margin-bottom: 10px;">🚨</div>
+                    <h4 style="font-size: 1.3em; margin: 10px 0;">Pathological</h4>
+                    <p>Urgent intervention may be required</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>❤️ FetalAI - Protecting Fetal Health with AI | © 2026 | All rights reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        // Real sample data extracted from dataset with high model confidence
+        const sampleData = {
+            normal: [132.0, 0.006, 0.0, 0.006, 0.003, 0.0, 0.0, 17.0, 2.1, 0.0, 10.4, 130.0, 68.0, 198.0, 6.0, 1.0, 141.0, 136.0, 140.0, 12.0, 0.0],
+            suspect: [142.0, 0.0, 0.006, 0.0, 0.0, 0.0, 0.0, 69.0, 0.3, 39.0, 6.5, 14.0, 137.0, 151.0, 1.0, 0.0, 142.0, 142.0, 143.0, 0.0, 0.0],
+            pathological: [133.0, 0.0, 0.0, 0.01, 0.002, 0.0, 0.002, 60.0, 3.0, 0.0, 0.0, 105.0, 60.0, 165.0, 5.0, 0.0, 125.0, 97.0, 105.0, 80.0, 0.0]
+        };
+
+        function loadSampleData(type) {
+            const data = sampleData[type];
+            for (let i = 0; i < 21; i++) {
+                document.getElementById(`f${i + 1}`).value = data[i];
+            }
+            document.getElementById('result').style.display = 'none';
+        }
+
+        document.getElementById("form").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const resultDiv = document.getElementById("result");
+            const features = [];
+
+            // Collect all 21 input values
+            for (let i = 1; i <= 21; i++) {
+                const value = document.getElementById(`f${i}`).value;
+                if (!value) {
+                    resultDiv.style.display = "block";
+                    resultDiv.className = "result danger";
+                    resultDiv.innerHTML = `<strong>Error:</strong> Please fill in all 21 fields.`;
+                    return;
+                }
+                features.push(parseFloat(value));
+            }
+
+            try {
+                let res = await fetch("http://127.0.0.1:5000/predict", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({features})
+                });
+
+                let data = await res.json();
+
+                if (data.error) {
+                    resultDiv.style.display = "block";
+                    resultDiv.className = "result danger";
+                    resultDiv.innerHTML = `<strong>Error:</strong> ${data.error}`;
+                    return;
+                }
+
+                resultDiv.style.display = "block";
+                resultDiv.className = "result";
+
+                if (data.status === "Normal") {
+                    resultDiv.classList.add("success");
+                } else if (data.status === "Suspect") {
+                    resultDiv.classList.add("warning");
+                } else {
+                    resultDiv.classList.add("danger");
+                }
+
+                const probText = `
+                    <strong>${data.status}</strong>
+                    <div style="margin-top: 10px; font-size: 0.9em;">
+                        <div>Normal: ${data.probabilities.Normal}%</div>
+                        <div>Suspect: ${data.probabilities.Suspect}%</div>
+                        <div>Pathological: ${data.probabilities.Pathological}%</div>
+                    </div>
+                `;
+                resultDiv.innerHTML = probText;
+            } catch (error) {
+                resultDiv.style.display = "block";
+                resultDiv.className = "result danger";
+                resultDiv.innerHTML = "<strong>Error:</strong> Unable to connect to the server. Is the backend running at http://127.0.0.1:5000?";
+            }
+        });
+
+        // Add hover effect to info cards
+        document.querySelectorAll('.info-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+                this.style.boxShadow = '0 15px 35px rgba(0,0,0,0.15)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '0 5px 15px rgba(0,0,0,0.1)';
+            });
+        });
+    </script>
+</body>
+</html>
